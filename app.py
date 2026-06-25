@@ -15,6 +15,7 @@ import streamlit.components.v1 as components
 
 from models.schemas import AuditRequest, InputType
 from utils.report_export import pdf_bytes_from_markdown
+from utils.streamlit_auth import require_login
 from workflows.audit_graph import run_audit
 
 # ── Page config ──────────────────────────────────────────────────────────────
@@ -1015,6 +1016,7 @@ def render_scan_cta(using_upload: bool, url: str, spec_content: str | None) -> t
 
 
 def main() -> None:
+    require_login()
     enforce_dark_theme()
     init_session_state()
     inject_app_styles()
